@@ -62,3 +62,13 @@ ul { list-style: none; }
 
 /* Netlify honeypot (anti-spam) */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Pàgines legals */
+.legal-links { margin-top: 28px; font-size: 12px; color: #888; }
+.legal-links li { margin: 2px 0; }
+.legal-links a:hover, .legal-links a[aria-current] { color: #333; }
+.entry.legal h2 { font-size: 16px; margin-top: 28px; }
+.entry.legal a, .contact-form .check a, .form-info a { color: #3a8dc8; }
+.entry .updated { font-size: 13px; color: #888; margin-top: 30px; }
+.form-info { font-size: 12px; line-height: 1.5; color: #777; }
+mark.ph { background: #fff3b0; color: #333; padding: 0 3px; }
