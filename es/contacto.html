@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
 </head>
+
 <body>
   <div class="page">
     <header class="sidebar">
@@ -18,34 +20,69 @@
       <nav>
         <ul class="menu">
           <li><a href="el-metodo.html" class="main">EL MÉTODO</a>
-            <ul><li><a href="estudio.html">ESTUDIO</a></li></ul></li>
+            <ul>
+              <li><a href="estudio.html">ESTUDIO</a></li>
+            </ul>
+          </li>
           <li><a href="index.html" class="main">TRABAJOS</a>
-            <ul><li><a href="consultas-familia.html">FAMILIA</a></li><li><a href="consultas-empresa.html">EMPRESA</a></li><li><a href="otros.html">OTROS</a></li></ul></li>
+            <ul>
+              <li><a href="consultas-familia.html">FAMILIA</a></li>
+              <li><a href="consultas-empresa.html">EMPRESA</a></li>
+              <li><a href="otros.html">OTROS</a></li>
+            </ul>
+          </li>
           <li><a href="contacto.html" aria-current="page" class="main">CONTACTO</a></li>
         </ul>
-        <ul class="lang"><li><a href="../contacte.html" hreflang="ca">ca</a></li><li><a href="contacto.html" class="current">es</a></li></ul>
-        <ul class="legal-links"><li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="politica-privacidad.html">Privacidad</a></li><li><a href="politica-cookies.html">Cookies</a></li></ul>
+        <ul class="lang">
+          <li><a href="../contacte.html" hreflang="ca">ca</a></li>
+          <li><a href="contacto.html" class="current">es</a></li>
+        </ul>
+        <ul class="legal-links">
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="politica-privacidad.html">Privacidad</a></li>
+          <li><a href="politica-cookies.html">Cookies</a></li>
+        </ul>
       </nav>
     </header>
     <main class="content">
-<div class="offices">
-  <figure><img src="../img/barcelona.jpg" alt="Oficina de Barcelona"></figure>
-  <div><h2>Barcelona</h2><ul class="contact-list"><li>c/ Francisco Giner 22, 08012, Barcelona</li><li><a href="mailto:contacte@pontconsultori.net">contacte@pontconsultori.net</a></li><li><a href="tel:+34935154247">935 154 247</a></li></ul></div>
-  <figure><img src="../img/manacor.jpg" alt="Oficina de Manacor"></figure>
-  <div><h2>Mallorca</h2><ul class="contact-list"><li>c/ Bonjesús, 33A, 07500, Manacor</li><li><a href="mailto:contacte@pontconsultori.net">contacte@pontconsultori.net</a></li><li><a href="tel:+34971773589">971 77 35 89</a></li></ul></div>
-</div>
-<h1>Contacto</h1>
-<form class="contact-form" name="contacto" method="POST" action="/es/gracias.html" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="contacto">
-  <p class="hp-field"><label>No rellenes este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <input type="text" name="nombre" placeholder="nombre" required>
-  <input type="email" name="email" placeholder="e-mail" required>
-  <input type="text" name="asunto" placeholder="asunto" required>
-  <textarea name="mensaje" rows="8" placeholder="mensaje"></textarea>
-  <label class="check"><input type="checkbox" name="privacidad" value="si" required> He leído y acepto la <a href="politica-privacidad.html">política de privacidad</a>.</label>
-  <p class="form-info">Responsable: PONT consultorio de arquitectura. Finalidad: responder a tu consulta. Base jurídica: consentimiento. Destinatarios: no se ceden datos a terceros, salvo obligación legal; el formulario lo aloja Netlify (EE. UU.). Derechos: acceso, rectificación, supresión y otros, en contacte@pontconsultori.net. Más información en la <a href="politica-privacidad.html">política de privacidad</a>.</p>
-  <button type="submit">Enviar</button>
-</form>
+      <div class="offices">
+        <figure><img src="../img/barcelona.jpg" alt="Oficina de Barcelona"></figure>
+        <div>
+          <h2>Barcelona</h2>
+          <ul class="contact-list">
+            <li>c/ Francisco Giner 22, 08012, Barcelona</li>
+            <li><a href="mailto:contacte@pontconsultori.net">contacte@pontconsultori.net</a></li>
+            <li><a href="tel:+34935154247">935 154 247</a></li>
+          </ul>
+        </div>
+        <figure><img src="../img/manacor.jpg" alt="Oficina de Manacor"></figure>
+        <div>
+          <h2>Mallorca</h2>
+          <ul class="contact-list">
+            <li>c/ Bonjesús, 33A, 07500, Manacor</li>
+            <li><a href="mailto:contacte@pontconsultori.net">contacte@pontconsultori.net</a></li>
+            <li><a href="tel:+34971773589">971 77 35 89</a></li>
+          </ul>
+        </div>
+      </div>
+      <h1>Contacto</h1>
+      <form class="contact-form" name="contacto" method="POST" action="/.netlify/functions/contact-mail">
+        <input type="hidden" name="lang" value="es">
+        <p class="hp-field"><label>No rellenes este campo: <input name="bot-field" tabindex="-1"
+              autocomplete="off"></label></p>
+        <input type="text" name="name" placeholder="nombre" required>
+        <input type="email" name="email" placeholder="e-mail" required>
+        <input type="text" name="subject" placeholder="asunto" required>
+        <textarea name="message" rows="8" placeholder="mensaje"></textarea>
+        <label class="check"><input type="checkbox" name="privacidad" value="si" required> He leído y acepto la <a
+            href="politica-privacidad.html">política de privacidad</a>.</label>
+        <p class="form-info">Responsable: PONT consultorio de arquitectura. Finalidad: responder a tu consulta. Base
+          jurídica: consentimiento. Destinatarios: no se ceden datos a terceros, salvo obligación legal; el formulario
+          lo aloja Netlify (EE. UU.). Derechos: acceso, rectificación, supresión y otros, en
+          contacte@pontconsultori.net. Más información en la <a href="politica-privacidad.html">política de
+            privacidad</a>.</p>
+        <button type="submit">Enviar</button>
+      </form>
     </main>
   </div>
   <input type="checkbox" id="cookies-ok" class="cookie-toggle">
@@ -54,4 +91,5 @@
     <label for="cookies-ok">De acuerdo</label>
   </div>
 </body>
+
 </html>
